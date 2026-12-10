@@ -259,6 +259,7 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
           if (_isReorderMode) {
             return ReorderableListView.builder(
               padding: const EdgeInsets.all(16),
+              buildDefaultDragHandles: false,
               itemCount: widget.workout.exercises.length,
               onReorder: (oldIndex, newIndex) {
                 provider.reorderWorkoutExercise(
@@ -272,11 +273,15 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
                 final exercise = provider.getExerciseById(
                   workoutExercise.exerciseId,
                 );
-                return _buildExerciseCard(
-                  workoutExercise,
-                  exercise,
-                  provider,
-                  index,
+                return ReorderableDragStartListener(
+                  key: ValueKey('reorder-${workoutExercise.id}'),
+                  index: index,
+                  child: _buildExerciseCard(
+                    workoutExercise,
+                    exercise,
+                    provider,
+                    index,
+                  ),
                 );
               },
             );

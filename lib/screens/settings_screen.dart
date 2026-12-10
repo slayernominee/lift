@@ -341,7 +341,7 @@ class SettingsScreen extends StatelessWidget {
             ),
             const Center(
               child: Text(
-                'Version 1.10.1',
+                'Version 1.11.0',
                 style: TextStyle(color: Colors.grey),
               ),
             ),
@@ -364,7 +364,7 @@ class SettingsScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.favorite, size: 20, color: Colors.white),
+                        Icon(Icons.data_object, size: 20, color: Colors.white),
                         const SizedBox(width: 8),
                         const Text(
                           'Exercise DB',
@@ -379,26 +379,6 @@ class SettingsScreen extends StatelessWidget {
                     const Text(
                       'Exercise data from a fork of ExerciseDB by ASCENDAPI (AGPL-3.0 License).',
                       style: TextStyle(fontSize: 14),
-                    ),
-                    const SizedBox(height: 12),
-                    InkWell(
-                      onTap: () => _launchURL(
-                        'https://github.com/ExerciseDB/exercisedb-api',
-                      ),
-                      child: const Text(
-                        'Visit AscendAPI\'s new project (made it to an api and removed the original repo)',
-                        style: TextStyle(fontSize: 14, color: Colors.blue),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    InkWell(
-                      onTap: () => _launchURL(
-                        'https://github.com/obaloluwaobi/exercisedb',
-                      ),
-                      child: const Text(
-                        'Visit Fork (the git tree got for some reason destroyed there etc...)',
-                        style: TextStyle(fontSize: 14, color: Colors.blue),
-                      ),
                     ),
                   ],
                 ),
@@ -442,7 +422,7 @@ class SettingsScreen extends StatelessWidget {
                 onTap: () => showLicensePage(
                   context: context,
                   applicationName: 'Lift',
-                  applicationVersion: '1.10.1',
+                  applicationVersion: '1.11.0',
                 ),
               ),
             ),

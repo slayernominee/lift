@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:lift/models/exercise.dart';
 import 'package:lift/models/workout.dart';
-import 'package:lift/providers/workout_provider.dart';
 
 void main() {
   group('Workout Serialization Tests', () {

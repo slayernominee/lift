@@ -5,7 +5,8 @@ import 'package:uuid/uuid.dart';
 part 'workout.g.dart';
 
 @HiveType(typeId: 1)
-class Workout extends HiveObject with EquatableMixin {
+// ignore: must_be_immutable
+class Workout extends HiveObject with Equatable {
   @HiveField(0)
   final String id;
 
@@ -44,7 +45,8 @@ class Workout extends HiveObject with EquatableMixin {
 }
 
 @HiveType(typeId: 2)
-class WorkoutExercise extends HiveObject with EquatableMixin {
+// ignore: must_be_immutable
+class WorkoutExercise extends HiveObject with Equatable {
   @HiveField(0)
   final String id;
 

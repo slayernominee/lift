@@ -88,6 +88,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
           if (_isReorderMode) {
             return ReorderableListView.builder(
               padding: const EdgeInsets.all(16),
+              buildDefaultDragHandles: false,
               itemCount: workouts.length,
               onReorder: _onReorder,
               itemBuilder: (context, index) {
@@ -97,39 +98,42 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
                   DateTime.now(),
                 );
 
-                return Card(
+                return ReorderableDragStartListener(
                   key: ValueKey(workout.id),
-                  margin: const EdgeInsets.only(bottom: 12),
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    side: BorderSide(
-                      color: Theme.of(context).dividerColor.withOpacity(0.1),
+                  index: index,
+                  child: Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: BorderSide(
+                        color: Theme.of(context).dividerColor.withOpacity(0.1),
+                      ),
                     ),
-                  ),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    title: Row(
-                      children: [
-                        Text(
-                          workout.name,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        if (isCompleted) ...[
-                          const SizedBox(width: 8),
-                          const Icon(
-                            Icons.check_circle,
-                            color: Colors.green,
-                            size: 18,
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      title: Row(
+                        children: [
+                          Text(
+                            workout.name,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
+                          if (isCompleted) ...[
+                            const SizedBox(width: 8),
+                            const Icon(
+                              Icons.check_circle,
+                              color: Colors.green,
+                              size: 18,
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
+                      subtitle: Text('${workout.exercises.length} exercises'),
+                      trailing: const Icon(Icons.drag_handle),
                     ),
-                    subtitle: Text('${workout.exercises.length} exercises'),
-                    trailing: const Icon(Icons.drag_handle),
                   ),
                 );
               },

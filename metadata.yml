@@ -48,5 +48,5 @@ Builds:
       - .flutter-plugins-dependencies
       - .flutter-plugins
 
-CurrentVersion: 1.10.1
+CurrentVersion: 1.11.0
 CurrentVersionCode: 12

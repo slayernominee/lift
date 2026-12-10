@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -150,10 +149,10 @@ class WorkoutProvider with ChangeNotifier {
   // Remembers the selected chart metric ('Reps' or 'Volume') for each
   // exercise so it can be restored when the chart is reopened.
   String getChartMetric(String exerciseId) {
-    return Hive.box<dynamic>('settings').get(
-          'chart_metric_$exerciseId',
-          defaultValue: 'Reps',
-        ) as String;
+    return Hive.box<dynamic>(
+          'settings',
+        ).get('chart_metric_$exerciseId', defaultValue: 'Reps')
+        as String;
   }
 
   void setChartMetric(String exerciseId, String metric) {
@@ -298,23 +297,22 @@ class WorkoutProvider with ChangeNotifier {
         'workouts': workoutsJson,
       };
       final jsonString = jsonEncode(exportData);
-      final bytes = utf8.encode(jsonString);
+      final bytes = Uint8List.fromList(utf8.encode(jsonString));
 
       // Use file picker to let user choose save location
       final timestamp = DateTime.now().toIso8601String().split('T')[0];
-      final outputPath = await FilePicker.platform.saveFile(
+      final outputUri = await FilePicker.saveFile(
         dialogTitle: 'Save Workouts Export',
         fileName: 'workouts_export_$timestamp.json',
-        type: FileType.custom,
-        allowedExtensions: ['json'],
-        bytes: bytes, // Required for mobile (iOS/Android)
+        mimeType: 'application/json',
+        bytes: bytes,
       );
 
-      if (outputPath == null) {
+      if (outputUri == null) {
         return 'Export cancelled.';
       }
 
-      return 'Exported ${workouts.length} workout(s) to:\n$outputPath';
+      return 'Exported ${workouts.length} workout(s) to:\n$outputUri';
     } catch (e) {
       return 'Export failed: ${e.toString()}';
     }
@@ -323,17 +321,16 @@ class WorkoutProvider with ChangeNotifier {
   Future<Map<String, dynamic>> importWorkouts() async {
     try {
       // Pick file
-      final result = await FilePicker.platform.pickFiles(
+      final file = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: ['json'],
       );
 
-      if (result == null || result.files.isEmpty) {
+      if (file == null) {
         return {'success': false, 'message': 'No file selected'};
       }
 
-      final file = File(result.files.single.path!);
-      final jsonString = await file.readAsString();
+      final jsonString = utf8.decode(await file.readAsBytes());
 
       // Parse JSON - new format: {version, exercises, workouts/workout}
       final exportData = jsonDecode(jsonString) as Map<String, dynamic>;
@@ -452,26 +449,25 @@ class WorkoutProvider with ChangeNotifier {
         'workout': workoutJson,
       };
       final jsonString = jsonEncode(exportData);
-      final bytes = utf8.encode(jsonString);
+      final bytes = Uint8List.fromList(utf8.encode(jsonString));
 
       // Use file picker to let user choose save location
       final safeName = workout.name
           .replaceAll(RegExp(r'[^\w\s-]'), '')
           .replaceAll(' ', '_');
       final timestamp = DateTime.now().toIso8601String().split('T')[0];
-      final outputPath = await FilePicker.platform.saveFile(
+      final outputUri = await FilePicker.saveFile(
         dialogTitle: 'Save Workout Export',
         fileName: 'workout_${safeName}_$timestamp.json',
-        type: FileType.custom,
-        allowedExtensions: ['json'],
-        bytes: bytes, // Required for mobile (iOS/Android)
+        mimeType: 'application/json',
+        bytes: bytes,
       );
 
-      if (outputPath == null) {
+      if (outputUri == null) {
         return 'Export cancelled.';
       }
 
-      return 'Exported "${workout.name}" to:\n$outputPath';
+      return 'Exported "${workout.name}" to:\n$outputUri';
     } catch (e) {
       return 'Export failed: ${e.toString()}';
     }
@@ -497,21 +493,20 @@ class WorkoutProvider with ChangeNotifier {
         }
       }
 
-      final bytes = utf8.encode(csvBuffer.toString());
+      final bytes = Uint8List.fromList(utf8.encode(csvBuffer.toString()));
       final timestamp = DateTime.now().toIso8601String().split('T')[0];
-      final outputPath = await FilePicker.platform.saveFile(
+      final outputUri = await FilePicker.saveFile(
         dialogTitle: 'Save Logs Export',
         fileName: 'logs_export_$timestamp.csv',
-        type: FileType.custom,
-        allowedExtensions: ['csv'],
+        mimeType: 'text/csv',
         bytes: bytes,
       );
 
-      if (outputPath == null) {
+      if (outputUri == null) {
         return 'Export cancelled.';
       }
 
-      return 'Exported logs to:\n$outputPath';
+      return 'Exported logs to:\n$outputUri';
     } catch (e) {
       return 'Export failed: ${e.toString()}';
     }

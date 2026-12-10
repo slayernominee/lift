@@ -83,7 +83,7 @@ class NotificationService {
       iOS: iosSettings,
     );
 
-    final result = await _plugin.initialize(initSettings);
+    final result = await _plugin.initialize(settings: initSettings);
     debugPrint('NotificationService: plugin initialized (result=$result)');
 
     // Create both notification channels to match TimerForegroundService.kt.
@@ -260,14 +260,12 @@ class NotificationService {
       );
 
       await _plugin.zonedSchedule(
-        _notificationId,
-        'Rest Timer Complete',
-        'Time to get back to lifting! 💪',
-        scheduledDate,
-        _notificationDetails(),
+        id: _notificationId,
+        title: 'Rest Timer Complete',
+        body: 'Time to get back to lifting! 💪',
+        scheduledDate: scheduledDate,
+        notificationDetails: _notificationDetails(),
         androidScheduleMode: mode,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
       );
 
       debugPrint('NotificationService: OS alarm scheduled');
@@ -311,9 +309,9 @@ class NotificationService {
     // Cancel OS alarm fallback + both foreground-service notification IDs
     if (!_initialized) return;
     try {
-      await _plugin.cancel(_notificationId); // zonedSchedule fallback (0)
-      await _plugin.cancel(10); // native running countdown
-      await _plugin.cancel(11); // native completion alert
+      await _plugin.cancel(id: _notificationId); // zonedSchedule fallback (0)
+      await _plugin.cancel(id: 10); // native running countdown
+      await _plugin.cancel(id: 11); // native completion alert
     } catch (e) {
       debugPrint('NotificationService: cancel failed ($e)');
     }
@@ -327,8 +325,8 @@ class NotificationService {
   Future<void> dismissCompletionNotification() async {
     if (!Platform.isAndroid || !_initialized) return;
     try {
-      await _plugin.cancel(10);
-      await _plugin.cancel(11);
+      await _plugin.cancel(id: 10);
+      await _plugin.cancel(id: 11);
     } catch (e) {
       debugPrint('NotificationService: dismiss completion failed ($e)');
     }

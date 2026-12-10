@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:lift/models/log.dart';
 import 'package:lift/providers/workout_provider.dart';
 
 class StatsScreen extends StatefulWidget {

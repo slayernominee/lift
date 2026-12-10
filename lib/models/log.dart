@@ -1,7 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:uuid/uuid.dart';
 
-class ExerciseSet with EquatableMixin {
+// ignore: must_be_immutable
+class ExerciseSet with Equatable {
   double weight;
   int reps;
   bool completed;
@@ -19,7 +20,8 @@ class ExerciseSet with EquatableMixin {
   List<Object?> get props => [weight, reps, completed];
 }
 
-class ExerciseLog with EquatableMixin {
+// ignore: must_be_immutable
+class ExerciseLog with Equatable {
   final String id;
   final String exerciseId;
   final String workoutId;

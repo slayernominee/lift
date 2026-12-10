@@ -5,7 +5,8 @@ import 'package:uuid/uuid.dart';
 part 'exercise.g.dart';
 
 @HiveType(typeId: 0)
-class Exercise extends HiveObject with EquatableMixin {
+// ignore: must_be_immutable
+class Exercise extends HiveObject with Equatable {
   @HiveField(0)
   final String id;
 
